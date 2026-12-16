@@ -42,7 +42,7 @@ L'algoritmo è stato ampiamente testato sui livelli ufficiali del sito **Sudoku.
 | 🟠 **DIFFICILE** | **100%** | Risoluzione completa con l'ausilio di *Hidden Singles*. |
 | 🔴 **ESPERTO** | **100%** | Risolto grazie alla riduzione via *Double Pairs*. |
 | 🟣 **MASTER** | **100%** | Risoluzione deduttiva completa. |
-| 👑 **EXTREME** | **~90–95%** | Raggiunge il completamento o quasi-completamento; i casi limite richiedono tecniche avanzate (es. *X-Wing*, *Swordfish*). |
+| 👑 **EXTREME** | **~85–95%** | Raggiunge il completamento o quasi-completamento; i casi limite richiedono tecniche avanzate (es. *X-Wing*, *Swordfish*). |
 
 ---
 
