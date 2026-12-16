@@ -96,11 +96,73 @@ def candidati(sudoku):
     return griglia2
 
 # ==========================================
+# 2.1  LOCKED CANDIDATES
+# ==========================================
+def lockcandidati(sudoku):
+    griglia_candidati = candidati(sudoku)
+
+    for n in range(1,10):
+
+  #locked candidates per quadrati 3x3
+
+        for i in range (0,9,3):
+            for j in range(0,9,3):
+             conteggio =0
+             riga_candidata = set()
+             colonna_candidata = set()
+
+             for b in range(3):
+                 for c in range(3):
+                     cella = griglia_candidati[i+b][j+c]
+                     if isinstance(cella, set) and n in cella:
+                         conteggio +=1
+                         riga_candidata.add(i+b)
+                         colonna_candidata.add(j+c)
+
+    # controllo tutto riquadro e verifico le righe e colonne bloccate 
+
+             if conteggio >=2 and len(riga_candidata) == 1:
+
+    #locked candidato x per le righe
+
+                riga_bloccata = list(riga_candidata)[0]
+                for colonna_fuori in range(9):
+                    if colonna_fuori < j or colonna_fuori >= j+3:
+                       cella = griglia_candidati[riga_bloccata][colonna_fuori]
+                       if isinstance(cella, set):
+                            cella.discard(n)
+              
+
+             if conteggio>=2 and len(colonna_candidata) == 1:
+
+     #locked candidato x le colonne            
+                     
+               colonna_bloccata= list(colonna_candidata)[0]
+               for riga_fuori in range(9):
+                   if riga_fuori < i or riga_fuori >= i+3:
+                       cella= griglia_candidati[riga_fuori][colonna_bloccata]
+                       if isinstance(cella, set):
+                           cella.discard(n)
+                    
+                            
+                                 
+    return griglia_candidati
+
+
+
+
+
+
+
+
+
+
+# ==========================================
 # 3.1 SVOLGIMENTO
 # ==========================================            
 def singoli(sudoku):
         modificato = False
-        griglia_candidati = candidati(sudoku)
+        griglia_candidati = lockcandidati(sudoku)
         #ricerca caselle singole
         for i in range(9):
             for j in range(9):
@@ -179,7 +241,7 @@ def loopsingoli(sudoku):
 
 def doublepairs(sudoku):
     sudoku = loopsingoli(sudoku)
-    griglia_candidati2= candidati(sudoku)
+    griglia_candidati2= lockcandidati(sudoku)
     inserito_newnumber = False
 
 # DOUBLE-PAIRS, controllo sulle RIGHE
@@ -272,7 +334,7 @@ if validita(tabella):
  # Stampiamo la tabella riga per riga
  
     print("Il sudoku finale:")
-    for riga in candidati(tabella):
+    for riga in lockcandidati(tabella):
         print(riga)
 
 else:
