@@ -20,10 +20,13 @@ L'algoritmo sfrutta tre principali strategie di risoluzione deduttiva:
 ### **1. NAKED SINGLES (Candidati Unici Visuali)**
 Se una cella vuota ammette un solo numero possibile dopo aver incrociato i vincoli della sua riga, colonna e sotto-griglia 3×3, quel valore viene assegnato immediatamente.
 
-### **2. HIDDEN SINGLES (Candidati Unici Nascosti)**
+### **2. LOCKED CANDIDATE (Candidati Bloccati)**
+La tecnica dei candidati bloccati consiste nell’individuare un numero che, all’interno di un riquadro 3×3, può trovarsi soltanto in una determinata riga o colonna. Di conseguenza, quel numero può essere eliminato dalle altre celle della stessa riga o colonna al di fuori del riquadro.
+
+### **3. HIDDEN SINGLES (Candidati Unici Nascosti)**
 Se un numero all'interno di un'unità (riga, colonna o blocco 3×3) può occupare una sola posizione specifica tra tutte le celle vuote di quell'unità, quel numero viene posizionato lì, anche se la cella ha altri candidati possibili.
 
-### **3. NAKED PAIRS / DOUBLE PAIRS (Coppie Esclusive)**
+### **4. NAKED PAIRS / DOUBLE PAIRS (Coppie Esclusive)**
 Se due celle all'interno della stessa riga, colonna o blocco 3×3 contengono esclusivamente la stessa coppia identica di due candidati `{a, b}`, tali candidati vengono rimossi da tutte le altre celle della medesima unità, restringendo significativamente lo spazio di ricerca per le iterazioni successive.
 
 ---
